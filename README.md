@@ -22,6 +22,6 @@ Each completed release includes:
 - Platform installation helpers.
 - `manifest.tsv` and its `manifest.tsv.sig` Ed25519 SSHSIG signature.
 - `mitosuagent.spdx.json` and `provenance.json`.
-- The rendered `agent` bootstrap, which pins the manifest's SHA-256 and the release verification key.
+- The rendered bootstrap, which pins the manifest's SHA-512 and the release verification key.
 
 The bootstrap verifies the manifest signature and selected asset digest before installation. Release assets are published only after the signed bundle has been verified. A published version's assets must not be replaced with different bytes.
