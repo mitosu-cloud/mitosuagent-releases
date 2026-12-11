@@ -8,20 +8,26 @@ The installer entry point is:
 https://install.mitosu.io/agent
 ```
 
-The versioned bootstrap downloads its signed manifest, platform payload, and installation helper from this repository's GitHub Release assets. Downloads require no GitHub account or token.
+The versioned bootstrap downloads the verified manifest, platform payload,
+and installation helper from the immutable release origin. Downloads require
+no GitHub account or token.
 
 Immutable asset URLs have this form:
 
 ```text
-https://github.com/mitosu-cloud/mitosuagent-releases/releases/download/v<VERSION>/<ASSET>
+https://install.mitosu.io/releases/<VERSION>/<ASSET>
 ```
 
 Each completed release includes:
 
 - Linux arm64 and x86_64 payloads, and signed, notarized macOS packages for both architectures.
 - Platform installation helpers.
-- `manifest.tsv` and its `manifest.tsv.sig` Ed25519 SSHSIG signature.
+- `manifest.tsv` and `bundle.ml-dsa-87.sig`, which authenticates the manifest
+  and the complete rendered bootstrap together.
 - `mitosuagent.spdx.json` and `provenance.json`.
-- The rendered bootstrap, which pins the manifest's SHA-512 and the release verification key.
+- The rendered bootstrap, which pins the manifest's SHA-512.
 
-The bootstrap verifies the manifest signature and selected asset digest before installation. Release assets are published only after the signed bundle has been verified. A published version's assets must not be replaced with different bytes.
+Use the app-generated install command or verify the bundle under the approved
+ML-DSA-87 public key before running the bootstrap. The bootstrap checks the
+pinned manifest digest and the selected asset digests before installation.
+Publication requires the ML-DSA-87 proof, and each published version is immutable.
